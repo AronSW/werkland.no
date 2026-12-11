@@ -1,11 +1,11 @@
 # werkland.no
 
 ## Goal
-Personal website for Aron, served at https://werkland.no from GitHub Pages.
+Personal website for Aron on GitHub Pages: https://aronsw.github.io/werkland.no/ for now, later https://aron.werkland.no.
 
 ## Context
 - Plain static HTML/CSS, no build step, so it can be copied to any web server later (self-hosting is a possible future move).
-- `site/` is exactly what gets published. `site/CNAME` holds the custom domain.
+- `site/` is exactly what gets published. No `site/CNAME` yet: the domain is connected later (see README).
 - Deployed by `.github/workflows/pages.yml` on pushes to `main` that touch `site/`.
 - Text marked `TODO` in `site/index.html` is placeholder content waiting for Aron's real bio and links.
 
@@ -17,4 +17,4 @@ Preview locally: `python3 -m http.server -d site 8000`, then open http://localho
 
 ## Conventions
 - Keep it dependency-free: no frameworks, trackers or external fonts unless asked.
-- Relative links only, so the site works on any host.
+- Relative links only, so the site works under /werkland.no/ on github.io, on the custom domain, and on any other host.

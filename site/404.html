@@ -3,15 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not found · werkland.no</title>
-  <link rel="stylesheet" href="/style.css">
+  <title>Page not found</title>
+  <style>
+    body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 44rem; margin: 0 auto; padding: 4rem 1.25rem; }
+    @media (prefers-color-scheme: dark) { body { background: #111214; color: #ececec; } a { color: #6ea8fe; } }
+  </style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="hero">
-      <h1>Page not found.</h1>
-      <p class="lead"><a href="/">Back to the front page</a></p>
-    </section>
+  <main>
+    <h1>Page not found.</h1>
+    <p><a id="home" href="/">Back to the front page</a></p>
   </main>
+  <script>
+    // Works both at aronsw.github.io/werkland.no/ and on a custom domain.
+    if (location.pathname.startsWith('/werkland.no/')) document.getElementById('home').href = '/werkland.no/';
+  </script>
 </body>
 </html>

@@ -1,32 +1,28 @@
 # werkland.no
 
-**Status:** started 2026-12-11. Starter site with placeholder content; domain not yet pointed at GitHub.
+**Status:** started 2026-12-11. Starter site with placeholder content, served from GitHub Pages at
+https://aronsw.github.io/werkland.no/. The custom domain (aron.werkland.no) is not connected yet.
 
 ## What it is
-Personal website at **werkland.no**, plain static HTML/CSS in `site/`, deployed to GitHub Pages by
-`.github/workflows/pages.yml`.
+Personal website, plain static HTML/CSS in `site/`, deployed to GitHub Pages by `.github/workflows/pages.yml`.
+No build step, so it can be copied to any web server later.
 
 ## How to use it
 - Edit `site/index.html` and `site/style.css`. Preview with `python3 -m http.server -d site 8000`.
 - Merge to `main` and the workflow publishes `site/`.
-- To self-host later, copy the contents of `site/` to the web server's document root (CNAME can be dropped).
+- To self-host later, copy the contents of `site/` to the web server's document root.
 
 ## One-time setup
-1. **Repository → Settings → Pages → Source:** GitHub Actions.
-2. **Custom domain:** `werkland.no` (also in `site/CNAME`). Tick **Enforce HTTPS** once the certificate is issued.
-3. **DNS at the registrar** for werkland.no:
+1. **Settings → Pages → Build and deployment → Source:** GitHub Actions.
+2. Merge to `main` (or run the workflow by hand). The site appears at https://aronsw.github.io/werkland.no/.
 
-   | Type  | Host  | Value                 |
-   |-------|-------|-----------------------|
-   | A     | @     | 185.199.108.153       |
-   | A     | @     | 185.199.109.153       |
-   | A     | @     | 185.199.110.153       |
-   | A     | @     | 185.199.111.153       |
-   | AAAA  | @     | 2606:50c0:8000::153   |
-   | AAAA  | @     | 2606:50c0:8001::153   |
-   | AAAA  | @     | 2606:50c0:8002::153   |
-   | AAAA  | @     | 2606:50c0:8003::153   |
-   | CNAME | www   | aronsw.github.io.     |
+## Connecting aron.werkland.no (later)
+1. At the registrar for werkland.no, add one record:
 
-   Remove any existing A/AAAA records on `@` (e.g. the registrar's parking page). AAAA records are optional.
-4. Optional: verify the domain under **GitHub → Settings (profile) → Pages** to stop anyone else claiming it.
+   | Type  | Host | Value              |
+   |-------|------|--------------------|
+   | CNAME | aron | aronsw.github.io.  |
+
+2. Add `site/CNAME` containing `aron.werkland.no` and merge, or enter the domain under **Settings → Pages → Custom domain**.
+3. Tick **Enforce HTTPS** once GitHub has issued the certificate (usually within an hour of DNS resolving).
+4. Optional: verify `werkland.no` under **GitHub → Settings (profile) → Pages → Verified domains**, so nobody else can claim its subdomains on GitHub Pages.

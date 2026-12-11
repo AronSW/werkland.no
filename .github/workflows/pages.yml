@@ -1,4 +1,4 @@
-# Deploys site/ to GitHub Pages (custom domain from site/CNAME).
+# Deploys site/ to GitHub Pages. Add site/CNAME to serve it on a custom domain.
 name: Website - deploy to GitHub Pages
 
 on:
