@@ -1,10 +1,10 @@
 # werkland.no
 
-**Status:** started 2026-12-11. Starter site with placeholder content, served from GitHub Pages at
+**Status:** started 2026-12-11. Hub page linking to aron, morgan and hannah.werkland.no, served from GitHub Pages at
 https://aronsw.github.io/werkland.no/. Custom domain: https://www.werkland.no (`site/CNAME`).
 
 ## What it is
-Personal website, plain static HTML/CSS in `site/`, deployed to GitHub Pages by `.github/workflows/pages.yml`.
+Front page for werkland.no that points to the subdomain sites, plain static HTML/CSS in `site/`, deployed to GitHub Pages by `.github/workflows/pages.yml`.
 No build step, so it can be copied to any web server later.
 
 ## How to use it
